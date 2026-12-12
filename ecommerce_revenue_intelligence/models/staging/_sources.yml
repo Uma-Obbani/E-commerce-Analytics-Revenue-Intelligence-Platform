@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+  - name: raw_ecommerce
+    database: analytics-engineering-464208
+    schema: analytics_engineering_ecommerce
+
+    tables:
+      - name: customers
+      - name: orders
+      - name: order_items
+      - name: products
+      - name: ga4_sessions
+      - name: ga4_events
+      - name: marketing_campaigns
+      - name: marketing_spend
+      - name: marketing_touchpoints
+      - name: refunds

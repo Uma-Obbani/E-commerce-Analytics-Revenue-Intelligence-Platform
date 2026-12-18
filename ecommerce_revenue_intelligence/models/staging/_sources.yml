@@ -16,3 +16,7 @@ sources:
       - name: marketing_spend
       - name: marketing_touchpoints
       - name: refunds
+      - name: conversations
+      - name: hef_customers
+      - name: hf_convesrion_messages
+      - name: hf_intent_prediction

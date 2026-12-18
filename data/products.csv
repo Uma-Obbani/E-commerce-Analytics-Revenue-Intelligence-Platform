@@ -1,0 +1,16 @@
+product_id,product_name,category,brand,list_price,unit_cost
+P001,Dresses Product 01,Dresses,Studio One,126.9,71.75
+P002,Shoes Product 02,Shoes,Urban Thread,117.07,55.36
+P003,Dresses Product 03,Dresses,Northline,45.31,18.67
+P004,Accessories Product 04,Accessories,Northline,54.36,29.56
+P005,Shoes Product 05,Shoes,Urban Thread,55.88,29.9
+P006,Jackets Product 06,Jackets,Urban Thread,62.11,34.78
+P007,Accessories Product 07,Accessories,Northline,160.1,63.86
+P008,Jackets Product 08,Jackets,Studio One,82.7,37.67
+P009,Jeans Product 09,Jeans,Studio One,41.48,19.87
+P010,Jeans Product 10,Jeans,Northline,139.27,77.5
+P011,Jackets Product 11,Jackets,Urban Thread,77.28,36.1
+P012,Shoes Product 12,Shoes,Urban Thread,140.68,54.18
+P013,Dresses Product 13,Dresses,Northline,146.52,71.38
+P014,Jackets Product 14,Jackets,Northline,80.44,37.94
+P015,Accessories Product 15,Accessories,Urban Thread,157.59,79.81

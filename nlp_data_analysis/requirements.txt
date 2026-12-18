@@ -1,0 +1,12 @@
+
+pandas
+numpy
+google-cloud-bigquery
+db-dtypes
+python-dotenv
+matplotlib
+scikit-learn
+sentence-transformers
+transformers
+torch
+jupyter

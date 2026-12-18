@@ -1,0 +1,31 @@
+message_id,conversation_id,customer_id,message_timestamp,sender,message_text
+M001,C001,U101,2026-12-01 08:15:00+00:00,customer,My box is missing the tomatoes.
+M008,C008,U108,2026-12-02 12:00:00+00:00,customer,I want to cancel my subscription.
+M014,C014,U114,2026-12-04 09:40:00+00:00,customer,Please skip my next scheduled box.
+M012,C012,U112,2026-12-03 11:35:00+00:00,customer,What time will my box arrive today?
+M010,C010,U110,2026-12-03 09:15:00+00:00,customer,Can I change my meals for next week?
+M005,C005,U105,2026-12-02 08:40:00+00:00,customer,I need to skip next week's delivery.
+M027,C027,U127,2026-12-08 10:25:00+00:00,customer,I need to update my meal preferences.
+M002,C002,U102,2026-12-01 09:05:00+00:00,customer,Can you tell me where my delivery is?
+M026,C026,U126,2026-12-08 09:35:00+00:00,customer,Can you check the status of my delivery?
+M017,C017,U117,2026-12-05 09:00:00+00:00,customer,The courier has not delivered my box yet.
+M022,C022,U122,2026-12-07 08:20:00+00:00,customer,One ingredient is missing from my meal kit.
+M030,C030,U130,2026-12-09 10:10:00+00:00,customer,Please refund me for the damaged ingredient.
+M006,C006,U106,2026-12-02 09:30:00+00:00,customer,Several ingredients are missing from my box.
+M025,C025,U125,2026-12-08 08:45:00+00:00,customer,My tomatoes were not included in today's box.
+M015,C015,U115,2026-12-04 10:30:00+00:00,customer,I don't want to continue my meal subscription.
+M013,C013,U113,2026-12-04 08:50:00+00:00,customer,"The delivery arrived, but two items are missing."
+M029,C029,U129,2026-12-09 09:20:00+00:00,customer,I don't need next week's delivery; please skip it.
+M020,C020,U120,2026-12-06 09:25:00+00:00,customer,I would like to choose vegetarian meals next week.
+M016,C016,U116,2026-12-05 08:10:00+00:00,customer,My box arrived without the tomatoes. Can you help?
+M021,C021,U121,2026-12-06 10:40:00+00:00,customer,My delivery is delayed. Do you have an updated ETA?
+M018,C018,U118,2026-12-05 10:15:00+00:00,customer,I received the wrong item. Can I get my money back?
+M011,C011,U111,2026-12-03 10:05:00+00:00,customer,I requested a refund but the money has not arrived.
+M007,C007,U107,2026-12-02 10:45:00+00:00,customer,My delivery tracking has not updated since yesterday.
+M003,C003,U103,2026-12-01 10:20:00+00:00,customer,"The recipe card was there, but the chicken is missing."
+M019,C019,U119,2026-12-06 08:35:00+00:00,customer,The vegetables listed in my recipe are not in the box.
+M024,C024,U124,2026-12-07 10:00:00+00:00,customer,I was promised a refund and still haven't received it.
+M023,C023,U123,2026-12-07 09:10:00+00:00,customer,Please cancel the order that is scheduled for next week.
+M028,C028,U128,2026-12-09 08:30:00+00:00,customer,The box is missing an ingredient and I am unhappy about it.
+M004,C004,U104,2026-12-01 11:10:00+00:00,customer,I was charged twice for my order. Please refund one payment.
+M009,C009,U109,2026-12-03 08:25:00+00:00,customer,"There are no tomatoes in the delivery, although the recipe needs them."

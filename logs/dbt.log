@@ -1,0 +1,81 @@
+[0m11:45:34.193053 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x105ebe900>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x107537750>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x107537890>]}
+
+
+============================== 11:45:34.196104 | fe8faf7d-2767-4b8d-97b9-b467106cb2e7 ==============================
+[0m11:45:34.196104 [info ] [MainThread]: Running with dbt=1.12.8
+[0m11:45:34.196402 [debug] [MainThread]: running dbt with arguments {'send_anonymous_usage_stats': 'True', 'log_cache_events': 'False', 'log_path': 'logs', 'version_check': 'True', 'indirect_selection': 'eager', 'warn_error': 'None', 'write_json': 'True', 'partial_parse': 'True', 'maximum_seed_size_mib': '1', 'introspect': 'True', 'debug': 'False', 'cache_selected_only': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'use_experimental_parser': 'False', 'fail_fast': 'False', 'use_colors': 'True', 'profiles_dir': '/Users/umaobbani/.dbt', 'target_path': 'None', 'empty': 'None', 'quiet': 'False', 'no_print': 'None', 'static_parser': 'True', 'printer_width': '80', 'invocation_command': 'dbt init ecommerce_revenue_intelligence', 'hints_enabled': 'True', 'log_format': 'default'}
+[0m11:45:34.205255 [debug] [MainThread]: Starter project path: /Users/umaobbani/Documents/E-Commerce Revenue Analytics Intelligent Platform/E-commerce-Analytics-Revenue-Intelligence-Platform/.venv/lib/python3.13/site-packages/dbt/include/starter_project
+[0m11:45:34.209982 [info ] [MainThread]: Setting up your profile.
+[0m11:48:11.061060 [info ] [MainThread]: Profile ecommerce_revenue_intelligence written to /Users/umaobbani/.dbt/profiles.yml using target's profile_template.yml and your supplied values.
+[0m11:48:11.064583 [info ] [MainThread]: Running dbt debug to validate the project...
+[0m11:48:11.065958 [info ] [MainThread]: dbt version: 1.12.8
+[0m11:48:11.066547 [info ] [MainThread]: python version: 3.13.2
+[0m11:48:11.066873 [info ] [MainThread]: python path: /Users/umaobbani/Documents/E-Commerce Revenue Analytics Intelligent Platform/E-commerce-Analytics-Revenue-Intelligence-Platform/.venv/bin/python
+[0m11:48:11.067245 [info ] [MainThread]: os info: macOS-15.7.3-arm64-arm-64bit-Mach-O
+[0m11:48:11.112875 [info ] [MainThread]: Using profiles dir at /Users/umaobbani/.dbt
+[0m11:48:11.113133 [info ] [MainThread]: Using profiles.yml file at /Users/umaobbani/.dbt/profiles.yml
+[0m11:48:11.113294 [info ] [MainThread]: Using dbt_project.yml file at /Users/umaobbani/Documents/E-Commerce Revenue Analytics Intelligent Platform/E-commerce-Analytics-Revenue-Intelligence-Platform/ecommerce_revenue_intelligence/dbt_project.yml
+[0m11:48:11.113438 [info ] [MainThread]: adapter type: bigquery
+[0m11:48:11.113571 [info ] [MainThread]: adapter version: 1.12.5
+[0m11:48:11.163697 [info ] [MainThread]: Configuration:
+[0m11:48:11.163918 [info ] [MainThread]:   profiles.yml file [[32mOK found and valid[0m]
+[0m11:48:11.164058 [info ] [MainThread]:   dbt_project.yml file [[32mOK found and valid[0m]
+[0m11:48:11.164180 [info ] [MainThread]: Required dependencies:
+[0m11:48:11.164359 [debug] [MainThread]: Executing "git --help"
+[0m11:48:11.186264 [debug] [MainThread]: STDOUT: "b"usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--no-lazy-fetch]\n           [--no-optional-locks] [--no-advice] [--bare] [--git-dir=<path>]\n           [--work-tree=<path>] [--namespace=<name>] [--config-env=<name>=<envvar>]\n           <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone      Clone a repository into a new directory\n   init       Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add        Add file contents to the index\n   mv         Move or rename a file, a directory, or a symlink\n   restore    Restore working tree files\n   rm         Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect     Use binary search to find the commit that introduced a bug\n   diff       Show changes between commits, commit and working tree, etc\n   grep       Print lines matching a pattern\n   log        Show commit logs\n   show       Show various types of objects\n   status     Show the working tree status\n\ngrow, mark and tweak your common history\n   backfill   Download missing objects in a partial clone\n   branch     List, create, or delete branches\n   commit     Record changes to the repository\n   merge      Join two or more development histories together\n   rebase     Reapply commits on top of another base tip\n   reset      Reset current HEAD to the specified state\n   switch     Switch branches\n   tag        Create, list, delete or verify a tag object signed with GPG\n\ncollaborate (see also: git help workflows)\n   fetch      Download objects and refs from another repository\n   pull       Fetch from and integrate with another repository or a local branch\n   push       Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m11:48:11.186793 [debug] [MainThread]: STDERR: "b''"
+[0m11:48:11.186946 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m11:48:11.187089 [info ] [MainThread]: Connection:
+[0m11:48:11.187252 [info ] [MainThread]:   method: oauth
+[0m11:48:11.187368 [info ] [MainThread]:   database: analytics-engineering-464208
+[0m11:48:11.187484 [info ] [MainThread]:   execution_project: analytics-engineering-464208
+[0m11:48:11.187586 [info ] [MainThread]:   schema: analytics_engineering_ecommerce
+[0m11:48:11.187683 [info ] [MainThread]:   location: US
+[0m11:48:11.187778 [info ] [MainThread]:   priority: interactive
+[0m11:48:11.187874 [info ] [MainThread]:   maximum_bytes_billed: None
+[0m11:48:11.187969 [info ] [MainThread]:   reservation: None
+[0m11:48:11.188064 [info ] [MainThread]:   impersonate_service_account: None
+[0m11:48:11.188158 [info ] [MainThread]:   job_retry_deadline_seconds: None
+[0m11:48:11.188250 [info ] [MainThread]:   job_retries: 1
+[0m11:48:11.188345 [info ] [MainThread]:   job_creation_timeout_seconds: None
+[0m11:48:11.188438 [info ] [MainThread]:   job_execution_timeout_seconds: 200
+[0m11:48:11.188535 [info ] [MainThread]:   job_link_info_level_log: False
+[0m11:48:11.188625 [info ] [MainThread]:   timeout_seconds: 200
+[0m11:48:11.188720 [info ] [MainThread]:   client_id: None
+[0m11:48:11.188812 [info ] [MainThread]:   token_uri: None
+[0m11:48:11.188903 [info ] [MainThread]:   compute_region: None
+[0m11:48:11.189002 [info ] [MainThread]:   dataproc_cluster_name: None
+[0m11:48:11.189093 [info ] [MainThread]:   gcs_bucket: None
+[0m11:48:11.189186 [info ] [MainThread]:   dataproc_batch: None
+[0m11:48:11.189519 [info ] [MainThread]: Registered adapter: bigquery=1.12.5
+[0m11:48:11.287118 [debug] [MainThread]: Acquiring new bigquery connection 'debug'
+[0m11:48:11.287467 [debug] [MainThread]: On debug: select 1 as id
+[0m11:48:11.287676 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m11:48:13.089475 [debug] [MainThread]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=analytics-engineering-464208&j=bq:US:7347dba4-91bc-48f4-a8f7-f2f5226555fb&page=queryresults
+[0m11:48:13.600423 [debug] [MainThread]: SQL status: OK in 0.509 seconds
+[0m11:48:14.012529 [info ] [MainThread]:   Connection test: [[32mOK connection ok[0m]
+
+[0m11:48:14.013530 [info ] [MainThread]: [32mAll checks passed![0m
+[0m11:48:14.014422 [info ] [MainThread]: Your new dbt project "ecommerce_revenue_intelligence" was created!
+Initialized new project in /Users/umaobbani/Documents/E-Commerce Revenue Analytics Intelligent Platform/E-commerce-Analytics-Revenue-Intelligence-Platform/ecommerce_revenue_intelligence/ecommerce_revenue_intelligence
+
+For more information on how to configure the profiles.yml file,
+please consult the dbt documentation here:
+
+  https://docs.getdbt.com/docs/configure-your-profile
+
+One more thing:
+
+Need help? Don't hesitate to reach out to us via GitHub issues or on Slack:
+
+  https://community.getdbt.com/
+
+Happy modeling!
+
+[0m11:48:14.043380 [debug] [MainThread]: Resource report: {"command_name": "init", "command_success": true, "command_wall_clock_time": 159.89853, "process_in_blocks": "0", "process_kernel_time": 0.31708, "process_mem_max_rss": "240926720", "process_out_blocks": "0", "process_user_time": 1.269378}
+[0m11:48:14.044317 [debug] [MainThread]: Command `dbt init` succeeded at 11:48:14.044184 after 159.90 seconds
+[0m11:48:14.044712 [debug] [MainThread]: Connection 'debug' was properly closed.
+[0m11:48:14.045073 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x12285dcd0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x107591130>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x122bb6be0>]}
+[0m11:48:14.045460 [debug] [MainThread]: Flushing usage events
+[0m11:48:14.532551 [debug] [MainThread]: An error was encountered while trying to flush usage events

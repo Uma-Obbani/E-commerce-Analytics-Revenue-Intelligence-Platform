@@ -1,0 +1,657 @@
+
+version: 2
+
+models:
+  - name: fact_customer_events
+    description: >
+      Customer event fact table containing enriched event,
+      session, product and marketing attribution information.
+      Grain: One row per event_id.
+
+    columns:
+      - name: event_id
+        description: Unique source event identifier.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        description: Customer associated with the event.
+
+      - name: session_id
+        description: Session associated with the event.
+
+      - name: event_timestamp
+        description: Timestamp when the event occurred.
+        data_tests:
+          - not_null
+
+      - name: event_date
+        description: Calendar date of the event.
+
+      - name: event_name
+        description: Type of customer event.
+        data_tests:
+          - not_null
+
+      - name: campaign_id
+        description: Associated marketing campaign.
+
+      - name: event_count
+        description: Event count measure.
+        data_tests:
+          - not_null
+
+  - name: fact_product_performance
+    description: >
+      Product-level performance fact table containing
+      sales, units sold, revenue, cost, gross profit
+      and gross margin metrics.
+      Grain: One row per product_id.
+
+    columns:
+      - name: product_id
+        description: Unique product identifier.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: product_name
+        description: Product name.
+        data_tests:
+          - not_null
+
+      - name: category
+        description: Product category.
+
+      - name: brand
+        description: Product brand.
+
+      - name: list_price
+        description: Product list price.
+
+      - name: total_orders
+        description: Number of distinct completed orders.
+        data_tests:
+          - not_null
+
+      - name: total_order_items
+        description: Number of distinct order items.
+        data_tests:
+          - not_null
+
+      - name: units_sold
+        description: Total units sold.
+        data_tests:
+          - not_null
+
+      - name: product_revenue
+        description: Gross product revenue before refunds.
+        data_tests:
+          - not_null
+
+      - name: total_product_cost
+        description: Total cost of products sold.
+        data_tests:
+          - not_null
+
+      - name: gross_profit
+        description: Product revenue minus product cost.
+        data_tests:
+          - not_null
+
+      - name: gross_margin_pct
+        description: Gross profit as a percentage of product revenue.
+        data_tests:
+          - not_null
+
+      - name: first_sale_date
+        description: Date of the first completed sale.
+
+      - name: last_sale_date
+        description: Date of the most recent completed sale.
+
+  - name: fact_campaign_performance
+    description: >
+      Daily campaign performance fact table containing
+      marketing spend, impressions, clicks and campaign KPIs.
+      Grain: One row per campaign_id per spend_date.
+
+    columns:
+      - name: campaign_id
+        description: Unique identifier of the marketing campaign.
+        data_tests:
+          - not_null
+
+      - name: campaign_name
+        description: Name of the marketing campaign.
+
+      - name: channel
+        description: Marketing channel associated with the campaign.
+
+      - name: platform
+        description: Advertising platform.
+
+      - name: objective
+        description: Campaign marketing objective.
+
+      - name: start_date
+        description: Campaign start date.
+
+      - name: end_date
+        description: Campaign end date.
+
+      - name: spend_date
+        description: Date when marketing spend was recorded.
+        data_tests:
+          - not_null
+
+      - name: total_spend_eur
+        description: Total campaign spend in EUR.
+        data_tests:
+          - not_null
+
+      - name: total_impressions
+        description: Total advertising impressions.
+        data_tests:
+          - not_null
+
+      - name: total_clicks
+        description: Total advertising clicks.
+        data_tests:
+          - not_null
+
+      - name: cost_per_click_eur
+        description: Average cost per click in EUR.
+
+      - name: click_through_rate_pct
+        description: Percentage of impressions resulting in clicks.
+
+      - name: cost_per_thousand_impressions_eur
+        description: Cost per thousand impressions in EUR.
+
+  - name: fact_customer_lifetime_value
+    description: >
+      Customer-level lifetime value fact table containing
+      customer order history, recognised revenue, refunds,
+      net revenue and purchasing behaviour.
+      Grain: One row per customer_id.
+
+    columns:
+      - name: customer_id
+        description: Unique customer identifier.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: first_order_date
+        description: Date of the customer's first order.
+
+      - name: city
+        description: Customer city.
+
+      - name: country
+        description: Customer country.
+
+      - name: customer_segment
+        description: Customer business segment.
+
+      - name: acquisition_channel
+        description: Channel through which the customer was acquired.
+
+      - name: total_orders
+        description: Total number of customer orders.
+        data_tests:
+          - not_null
+
+      - name: completed_orders
+        description: Number of completed customer orders.
+        data_tests:
+          - not_null
+
+      - name: cancelled_orders
+        description: Number of cancelled customer orders.
+        data_tests:
+          - not_null
+
+      - name: lifetime_recognised_revenue
+        description: Total lifetime recognised revenue.
+        data_tests:
+          - not_null
+
+      - name: lifetime_refunds
+        description: Total lifetime refunds.
+        data_tests:
+          - not_null
+
+      - name: lifetime_net_revenue
+        description: Lifetime revenue after refunds.
+        data_tests:
+          - not_null
+
+      - name: first_completed_order_date
+        description: Date of the first completed order.
+
+      - name: last_completed_order_date
+        description: Date of the most recent completed order.
+
+      - name: average_net_order_value
+        description: Average net revenue per completed order.
+
+      - name: customer_purchase_type
+        description: Customer classification based on completed orders.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - repeat_customer
+                  - one_time_customer
+                  - no_completed_orders
+
+  - name: fact_refunds
+    description: >
+      Order-level refund fact table containing refund amounts,
+      refund counts, recognised revenue, net revenue and refund rates.
+      Grain: One row per order with at least one refund.
+
+    columns:
+      - name: order_id
+        description: Order identifier.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: customer_id
+        description: Customer associated with the refunded order.
+        data_tests:
+          - not_null
+
+      - name: order_date
+        description: Date of the refunded order.
+        data_tests:
+          - not_null
+
+      - name: currency
+        description: Currency used for the order.
+
+      - name: refund_amount
+        description: Total refund amount for the order.
+        data_tests:
+          - not_null
+
+      - name: refund_count
+        description: Number of distinct refund transactions.
+        data_tests:
+          - not_null
+
+      - name: recognised_revenue
+        description: Revenue recognised for the order.
+
+      - name: net_revenue
+        description: Revenue after refunds.
+
+      - name: refund_rate_pct
+        description: Refund amount as a percentage of recognised revenue.
+
+  - name: fact_customer_experience
+    description: >
+      Customer-level fact table measuring engagement,
+      shopping behaviour, purchasing activity and conversion.
+      Grain: One row per customer_id.
+
+    columns:
+      - name: customer_id
+        data_tests:
+          - not_null
+          - unique
+
+      - name: total_events
+        data_tests:
+          - not_null
+
+      - name: total_sessions
+        data_tests:
+          - not_null
+
+      - name: total_orders
+        data_tests:
+          - not_null
+
+      - name: lifetime_net_revenue
+        data_tests:
+          - not_null
+
+      - name: customer_purchase_type
+        data_tests:
+          - not_null
+
+  - name: fact_order_attribution
+    description: >
+      Order-touchpoint attribution fact table containing
+      first-touch, last-touch, linear and position-based
+      attribution weights and allocated revenue.
+      Grain: One row per order_id and touchpoint_id.
+
+    columns:
+      - name: order_id
+        description: Associated order identifier.
+        data_tests:
+          - not_null
+
+      - name: touchpoint_id
+        description: Marketing touchpoint identifier.
+        data_tests:
+          - not_null
+
+      - name: customer_id
+        description: Customer associated with the order.
+
+      - name: order_timestamp
+        description: Order timestamp.
+
+      - name: touchpoint_timestamp
+        description: Timestamp of the marketing touchpoint.
+
+      - name: eligible_touchpoint_count
+        description: Number of eligible touchpoints for the order.
+
+      - name: order_net_revenue
+        description: Net revenue associated with the order.
+
+      - name: first_touch_weight
+        description: First-touch attribution weight.
+
+      - name: last_touch_weight
+        description: Last-touch attribution weight.
+
+      - name: linear_weight
+        description: Linear attribution weight.
+
+      - name: position_based_weight
+        description: Position-based attribution weight.
+
+      - name: first_touch_attributed_revenue
+        description: Revenue allocated under first-touch attribution.
+
+      - name: last_touch_attributed_revenue
+        description: Revenue allocated under last-touch attribution.
+
+      - name: linear_attributed_revenue
+        description: Revenue allocated under linear attribution.
+
+      - name: position_based_attributed_revenue
+        description: Revenue allocated under position-based attribution.
+
+  - name: fact_customer_revenue
+    description: >
+      Customer-level revenue fact table containing lifetime
+      recognised revenue, refunds, net revenue and revenue
+      retention metrics.
+      Grain: One row per customer_id.
+
+    columns:
+      - name: customer_id
+        data_tests:
+          - not_null
+          - unique
+
+      - name: total_orders
+        data_tests:
+          - not_null
+
+      - name: completed_orders
+        data_tests:
+          - not_null
+
+      - name: lifetime_recognised_revenue
+        data_tests:
+          - not_null
+
+      - name: lifetime_refunds
+        data_tests:
+          - not_null
+
+      - name: lifetime_net_revenue
+        data_tests:
+          - not_null
+
+      - name: customer_purchase_type
+        data_tests:
+          - not_null
+
+  - name: fact_revenue_attribution
+    description: >
+      Campaign-level revenue attribution fact table comparing
+      first-touch, last-touch, linear and position-based
+      attributed revenue.
+      Grain: One row per campaign_id and currency.
+
+    columns:
+      - name: campaign_id
+        data_tests:
+          - not_null
+
+      - name: attributed_orders
+        data_tests:
+          - not_null
+
+      - name: attributed_customers
+        data_tests:
+          - not_null
+
+      - name: first_touch_attributed_revenue
+        data_tests:
+          - not_null
+
+      - name: last_touch_attributed_revenue
+        data_tests:
+          - not_null
+
+      - name: linear_attributed_revenue
+        data_tests:
+          - not_null
+
+      - name: position_based_attributed_revenue
+        data_tests:
+          - not_null
+
+  - name: fact_daily_revenue
+    description: >
+      Daily revenue fact table containing order performance,
+      recognised revenue, refunds, net revenue and daily
+      revenue KPIs.
+      Grain: One row per order_date and currency.
+
+    semantic_model:
+      enabled: true
+
+    primary_entity: daily_revenue
+    agg_time_dimension: order_date
+
+    columns:
+      - name: order_date
+        description: Date of the orders.
+        granularity: day
+        dimension:
+          type: time
+        data_tests:
+          - not_null
+
+      - name: currency
+        description: Currency used for the revenue figures.
+        dimension:
+          type: categorical
+        data_tests:
+          - not_null
+
+      - name: total_orders
+        description: Total number of orders.
+        data_tests:
+          - not_null
+
+      - name: completed_orders
+        description: Total number of completed orders.
+        data_tests:
+          - not_null
+
+      - name: cancelled_orders
+        description: Total number of cancelled orders.
+
+      - name: total_customers
+        description: Distinct customers per day.
+
+      - name: total_subtotal
+        description: Total subtotal for completed orders.
+
+      - name: total_discounts
+        description: Total discounts on completed orders.
+
+      - name: total_shipping_revenue
+        description: Total shipping revenue from completed orders.
+
+      - name: recognised_revenue
+        description: Revenue recognised from completed orders.
+        data_tests:
+          - not_null
+
+      - name: total_refunds
+        description: Total refund amount.
+        data_tests:
+          - not_null
+
+      - name: net_revenue
+        description: Revenue after refunds.
+        data_tests:
+          - not_null
+
+      - name: refund_transactions
+        description: Total refund transactions.
+
+      - name: average_net_order_value
+        description: Average net revenue per completed order.
+
+      - name: refund_rate_pct
+        description: Refund amount as a percentage of recognised revenue.
+
+      - name: order_completion_rate_pct
+        description: Completed orders as a percentage of total orders.
+
+    metrics:
+      - name: total_orders
+        description: Total number of orders.
+        type: simple
+        label: Total Orders
+        agg: sum
+        expr: total_orders
+
+      - name: completed_orders
+        description: Total number of completed orders.
+        type: simple
+        label: Completed Orders
+        agg: sum
+        expr: completed_orders
+
+      - name: cancelled_orders
+        description: Total number of cancelled orders.
+        type: simple
+        label: Cancelled Orders
+        agg: sum
+        expr: cancelled_orders
+
+      - name: recognised_revenue
+        description: Total recognised revenue.
+        type: simple
+        label: Recognised Revenue
+        agg: sum
+        expr: recognised_revenue
+
+      - name: total_refunds
+        description: Total refund amount.
+        type: simple
+        label: Total Refunds
+        agg: sum
+        expr: total_refunds
+
+      - name: net_revenue
+        description: Total net revenue after refunds.
+        type: simple
+        label: Net Revenue
+        agg: sum
+        expr: net_revenue
+
+      - name: total_subtotal
+        description: Total subtotal for completed orders.
+        type: simple
+        label: Total Subtotal
+        agg: sum
+        expr: total_subtotal
+
+      - name: total_discounts
+        description: Total discounts on completed orders.
+        type: simple
+        label: Total Discounts
+        agg: sum
+        expr: total_discounts
+
+      - name: total_shipping_revenue
+        description: Total shipping revenue.
+        type: simple
+        label: Shipping Revenue
+        agg: sum
+        expr: total_shipping_revenue
+
+      - name: refund_transactions
+        description: Total refund transactions.
+        type: simple
+        label: Refund Transactions
+        agg: sum
+        expr: refund_transactions
+
+  - name: fact_campaign_roi
+    description: >
+      Campaign-level ROI analysis combining marketing spend
+      with revenue attributed under four attribution models.
+      Grain: One row per campaign and currency.
+
+    columns:
+      - name: campaign_id
+        data_tests:
+          - not_null
+
+      - name: currency
+        data_tests:
+          - not_null
+
+      - name: total_spend_eur
+        data_tests:
+          - not_null
+
+      - name: first_touch_revenue
+        data_tests:
+          - not_null
+
+      - name: last_touch_revenue
+        data_tests:
+          - not_null
+
+      - name: linear_revenue
+        data_tests:
+          - not_null
+
+      - name: position_based_revenue
+        data_tests:
+          - not_null
+
+  - name: time_spine_daily
+    description: >
+      Daily calendar time spine used by MetricFlow
+      for time-based joins and aggregations.
+
+    time_spine:
+      standard_granularity_column: date_day
+
+    columns:
+      - name: date_day
+        description: Calendar date.
+        granularity: day

@@ -79,3 +79,83 @@ Happy modeling!
 [0m11:48:14.045073 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x12285dcd0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x107591130>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x122bb6be0>]}
 [0m11:48:14.045460 [debug] [MainThread]: Flushing usage events
 [0m11:48:14.532551 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m15:06:00.896433 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10753d160>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x111b234d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x111b23610>]}
+
+
+============================== 15:06:00.899535 | fe03caa2-2ba9-406a-b09f-e4e855baab94 ==============================
+[0m15:06:00.899535 [info ] [MainThread]: Running with dbt=1.12.8
+[0m15:06:00.899838 [debug] [MainThread]: running dbt with arguments {'use_experimental_parser': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'use_colors': 'True', 'warn_error': 'None', 'debug': 'False', 'invocation_command': 'dbt run --select fact_customer_events', 'empty': 'False', 'log_path': 'logs', 'cache_selected_only': 'False', 'indirect_selection': 'eager', 'target_path': 'None', 'send_anonymous_usage_stats': 'True', 'log_format': 'default', 'hints_enabled': 'True', 'static_parser': 'True', 'profiles_dir': '/Users/umaobbani/.dbt', 'maximum_seed_size_mib': '1', 'quiet': 'False', 'introspect': 'True', 'fail_fast': 'False', 'no_print': 'None', 'write_json': 'True', 'log_cache_events': 'False', 'version_check': 'True', 'printer_width': '80', 'partial_parse': 'True'}
+[0m15:06:00.900151 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path /Users/umaobbani/Documents/E-Commerce Revenue Analytics Intelligent Platform/E-commerce-Analytics-Revenue-Intelligence-Platform/dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m15:06:00.915639 [debug] [MainThread]: Resource report: {"command_name": "run", "command_success": false, "command_wall_clock_time": 0.06975375, "process_in_blocks": "0", "process_kernel_time": 0.171101, "process_mem_max_rss": "137134080", "process_out_blocks": "0", "process_user_time": 1.206889}
+[0m15:06:00.916100 [debug] [MainThread]: Command `dbt run` failed at 15:06:00.916013 after 0.07 seconds
+[0m15:06:00.916306 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x111bc0510>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x111b7d7f0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x111b57350>]}
+[0m15:06:00.916490 [debug] [MainThread]: Flushing usage events
+[0m15:06:01.442172 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m15:06:02.916965 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1076b9160>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x108d634d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x108d63610>]}
+
+
+============================== 15:06:02.919319 | aca140f3-7ae3-487d-a13b-7a2d6c806ad2 ==============================
+[0m15:06:02.919319 [info ] [MainThread]: Running with dbt=1.12.8
+[0m15:06:02.919709 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'introspect': 'True', 'invocation_command': 'dbt test --select fact_customer_events', 'static_parser': 'True', 'target_path': 'None', 'printer_width': '80', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'profiles_dir': '/Users/umaobbani/.dbt', 'debug': 'False', 'hints_enabled': 'True', 'send_anonymous_usage_stats': 'True', 'use_experimental_parser': 'False', 'use_colors': 'True', 'no_print': 'None', 'log_format': 'default', 'indirect_selection': 'eager', 'log_path': 'logs', 'write_json': 'True', 'log_cache_events': 'False', 'maximum_seed_size_mib': '1', 'fail_fast': 'False', 'cache_selected_only': 'False', 'warn_error': 'None', 'quiet': 'False', 'partial_parse': 'True', 'empty': 'None'}
+[0m15:06:02.920066 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path /Users/umaobbani/Documents/E-Commerce Revenue Analytics Intelligent Platform/E-commerce-Analytics-Revenue-Intelligence-Platform/dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m15:06:02.921327 [debug] [MainThread]: Resource report: {"command_name": "test", "command_success": false, "command_wall_clock_time": 0.04635854, "process_in_blocks": "0", "process_kernel_time": 0.084914, "process_mem_max_rss": "136871936", "process_out_blocks": "0", "process_user_time": 1.137157}
+[0m15:06:02.921625 [debug] [MainThread]: Command `dbt test` failed at 15:06:02.921575 after 0.05 seconds
+[0m15:06:02.921791 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x108dfc510>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x108db97f0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x108d97350>]}
+[0m15:06:02.921950 [debug] [MainThread]: Flushing usage events
+[0m15:06:03.377359 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m10:43:35.093157 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x106c3d160>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1091df890>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1091df750>]}
+
+
+============================== 10:43:35.097161 | 6af492de-c43d-458f-990a-417d88c679c4 ==============================
+[0m10:43:35.097161 [info ] [MainThread]: Running with dbt=1.12.8
+[0m10:43:35.097486 [debug] [MainThread]: running dbt with arguments {'profiles_dir': '/Users/umaobbani/.dbt', 'cache_selected_only': 'False', 'invocation_command': 'dbt debug', 'target_path': 'None', 'warn_error': 'None', 'log_cache_events': 'False', 'partial_parse': 'True', 'write_json': 'True', 'printer_width': '80', 'use_experimental_parser': 'False', 'use_colors': 'True', 'debug': 'False', 'fail_fast': 'False', 'quiet': 'False', 'introspect': 'True', 'static_parser': 'True', 'log_format': 'default', 'version_check': 'True', 'send_anonymous_usage_stats': 'True', 'log_path': 'logs', 'maximum_seed_size_mib': '1', 'empty': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'hints_enabled': 'True', 'indirect_selection': 'eager', 'no_print': 'None'}
+[0m10:43:35.106929 [info ] [MainThread]: dbt version: 1.12.8
+[0m10:43:35.107118 [info ] [MainThread]: python version: 3.13.2
+[0m10:43:35.107243 [info ] [MainThread]: python path: /Users/umaobbani/Documents/E-Commerce Revenue Analytics Intelligent Platform/E-commerce-Analytics-Revenue-Intelligence-Platform/.venv/bin/python
+[0m10:43:35.107356 [info ] [MainThread]: os info: macOS-15.7.3-arm64-arm-64bit-Mach-O
+[0m10:43:35.110180 [info ] [MainThread]: Error importing adapter: No module named 'dbt.adapters.snowflake'
+[0m10:43:36.009908 [info ] [MainThread]: Using profiles dir at /Users/umaobbani/.dbt
+[0m10:43:36.010152 [info ] [MainThread]: Using profiles.yml file at /Users/umaobbani/.dbt/profiles.yml
+[0m10:43:36.010313 [info ] [MainThread]: Using dbt_project.yml file at /Users/umaobbani/Documents/E-Commerce Revenue Analytics Intelligent Platform/E-commerce-Analytics-Revenue-Intelligence-Platform/dbt_project.yml
+[0m10:43:36.010454 [info ] [MainThread]: Configuration:
+[0m10:43:36.010578 [info ] [MainThread]:   profiles.yml file [[31mERROR invalid[0m]
+[0m10:43:36.010696 [info ] [MainThread]:   dbt_project.yml file [[31mERROR not found[0m]
+[0m10:43:36.010832 [info ] [MainThread]: Required dependencies:
+[0m10:43:36.010987 [debug] [MainThread]: Executing "git --help"
+[0m10:43:36.027637 [debug] [MainThread]: STDOUT: "b"usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--no-lazy-fetch]\n           [--no-optional-locks] [--no-advice] [--bare] [--git-dir=<path>]\n           [--work-tree=<path>] [--namespace=<name>] [--config-env=<name>=<envvar>]\n           <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone      Clone a repository into a new directory\n   init       Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add        Add file contents to the index\n   mv         Move or rename a file, a directory, or a symlink\n   restore    Restore working tree files\n   rm         Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect     Use binary search to find the commit that introduced a bug\n   diff       Show changes between commits, commit and working tree, etc\n   grep       Print lines matching a pattern\n   log        Show commit logs\n   show       Show various types of objects\n   status     Show the working tree status\n\ngrow, mark and tweak your common history\n   backfill   Download missing objects in a partial clone\n   branch     List, create, or delete branches\n   commit     Record changes to the repository\n   merge      Join two or more development histories together\n   rebase     Reapply commits on top of another base tip\n   reset      Reset current HEAD to the specified state\n   switch     Switch branches\n   tag        Create, list, delete or verify a tag object signed with GPG\n\ncollaborate (see also: git help workflows)\n   fetch      Download objects and refs from another repository\n   pull       Fetch from and integrate with another repository or a local branch\n   push       Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m10:43:36.028130 [debug] [MainThread]: STDERR: "b''"
+[0m10:43:36.028292 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m10:43:36.028461 [info ] [MainThread]: Connection test skipped since no profile was found
+[0m10:43:36.028683 [info ] [MainThread]: [31m2 checks failed:[0m
+[0m10:43:36.028816 [info ] [MainThread]: Could not load dbt_project.yml
+Profile loading failed for the following reason:
+Runtime Error
+  Credentials in profile "data_pipeline", target "dev" invalid: Runtime Error
+    Could not find adapter type snowflake!
+
+Runtime Error
+  The profile 'ecommerce_project' does not have a target named 'dev'. The valid target names for this profile are:
+   - dev1
+
+Runtime Error
+  The profile 'eth_test' does not have a target named 'dev'. The valid target names for this profile are:
+   - dev2
+
+
+[0m10:43:36.028952 [info ] [MainThread]: Project loading failed for the following reason:
+ project path </Users/umaobbani/Documents/E-Commerce Revenue Analytics Intelligent Platform/E-commerce-Analytics-Revenue-Intelligence-Platform/dbt_project.yml> not found
+
+[0m10:43:36.031834 [debug] [MainThread]: Resource report: {"command_name": "debug", "command_success": false, "command_wall_clock_time": 0.9842437, "process_in_blocks": "0", "process_kernel_time": 0.242949, "process_mem_max_rss": "253935616", "process_out_blocks": "0", "process_user_time": 1.608802}
+[0m10:43:36.033036 [debug] [MainThread]: Command `dbt debug` failed at 10:43:36.032936 after 0.99 seconds
+[0m10:43:36.033371 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x12f4935c0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x12f4fdc70>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x12f44f460>]}
+[0m10:43:36.033711 [debug] [MainThread]: Flushing usage events
+[0m10:43:36.527441 [debug] [MainThread]: An error was encountered while trying to flush usage events

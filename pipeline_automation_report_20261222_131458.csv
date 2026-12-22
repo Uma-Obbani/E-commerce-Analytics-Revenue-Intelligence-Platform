@@ -1,0 +1,5 @@
+check,status,observed_value,expected_value
+Revenue table row count,PASSED,39,0
+Duplicate date and currency records,PASSED,0,0
+Missing revenue values,PASSED,0,0
+Negative net revenue,PASSED,0,0

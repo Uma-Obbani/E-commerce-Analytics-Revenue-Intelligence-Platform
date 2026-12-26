@@ -159,3 +159,19 @@ Runtime Error
 [0m10:43:36.033371 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x12f4935c0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x12f4fdc70>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x12f44f460>]}
 [0m10:43:36.033711 [debug] [MainThread]: Flushing usage events
 [0m10:43:36.527441 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m17:56:52.040702 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x12033d160>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x123d2b4d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x123d2b610>]}
+
+
+============================== 17:56:52.044314 | 692c8648-6a38-4b7d-bf4a-f251e55057c4 ==============================
+[0m17:56:52.044314 [info ] [MainThread]: Running with dbt=1.12.8
+[0m17:56:52.044674 [debug] [MainThread]: running dbt with arguments {'empty': 'None', 'log_format': 'default', 'quiet': 'False', 'send_anonymous_usage_stats': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'log_cache_events': 'False', 'profiles_dir': '/Users/umaobbani/.dbt', 'hints_enabled': 'True', 'version_check': 'True', 'log_path': 'logs', 'static_parser': 'True', 'use_colors': 'True', 'debug': 'False', 'cache_selected_only': 'False', 'maximum_seed_size_mib': '1', 'no_print': 'None', 'invocation_command': 'dbt docs generate', 'write_json': 'True', 'warn_error': 'None', 'target_path': 'None', 'printer_width': '80', 'partial_parse': 'True', 'introspect': 'True', 'use_experimental_parser': 'False', 'fail_fast': 'False', 'indirect_selection': 'eager'}
+[0m17:56:52.045000 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path /Users/umaobbani/Documents/E-Commerce Revenue Analytics Intelligent Platform/E-commerce-Analytics-Revenue-Intelligence-Platform/dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m17:56:52.046637 [debug] [MainThread]: Resource report: {"command_name": "generate", "command_success": false, "command_wall_clock_time": 0.059044875, "process_in_blocks": "0", "process_kernel_time": 0.16574, "process_mem_max_rss": "137150464", "process_out_blocks": "0", "process_user_time": 1.185247}
+[0m17:56:52.046960 [debug] [MainThread]: Command `dbt docs generate` failed at 17:56:52.046909 after 0.06 seconds
+[0m17:56:52.047125 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x123db8640>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x123d817f0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x123d57350>]}
+[0m17:56:52.047302 [debug] [MainThread]: Flushing usage events
+[0m17:56:52.596664 [debug] [MainThread]: An error was encountered while trying to flush usage events

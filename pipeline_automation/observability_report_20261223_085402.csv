@@ -1,0 +1,16 @@
+check_name,status,severity,observed_value,expected_value,message,execution_timestamp
+Table volume,PASSED,FAIL,39,>= 1,Table contains records,2026-12-23T08:53:57.214872+00:00
+Data freshness,WARNING,WARNING,25 days old,<= 2 days old,Latest revenue date is older than expected,2026-12-23T08:53:58.080031+00:00
+Schema integrity,ERROR,FAIL,"400 Syntax error: Unclosed identifier literal at [7:17]; reason: invalidQuery, location: query, message: Syntax error: Unclosed identifier literal at [7:17]
+
+Location: US
+Job ID: 2dd292bf-c02d-42bd-90e3-9a7ccef1541c
+",All required columns must exist,"400 Syntax error: Unclosed identifier literal at [7:17]; reason: invalidQuery, location: query, message: Syntax error: Unclosed identifier literal at [7:17]
+
+Location: US
+Job ID: 2dd292bf-c02d-42bd-90e3-9a7ccef1541c
+",2026-12-23T08:53:58.507206+00:00
+Duplicate date and currency records,PASSED,FAIL,0,0,No issues found,2026-12-23T08:53:59.459248+00:00
+Missing revenue values,PASSED,FAIL,0,0,No issues found,2026-12-23T08:54:00.426062+00:00
+Negative net revenue,PASSED,WARNING,0,0,No issues found,2026-12-23T08:54:01.227927+00:00
+Revenue reconciliation,PASSED,FAIL,0,0,No issues found,2026-12-23T08:54:02.038710+00:00
